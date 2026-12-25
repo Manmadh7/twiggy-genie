@@ -6,6 +6,7 @@
   "Dockerfile",
   "README.md",
   "WALKTHROUGH.md",
+  "api/index.mjs",
   "app/globals.css",
   "app/main.tsx",
   "app/page.tsx",
@@ -37,5 +38,8 @@
   "tests/eval.ts",
   "tests/harness.ts",
   "tests/smoke.ts",
-  "tsconfig.json"
+  "tsconfig.json",
+  "vercel-entry.test.ts",
+  "vercel-entry.ts",
+  "vercel.json"
 ]

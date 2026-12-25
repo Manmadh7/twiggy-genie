@@ -1,6 +1,6 @@
 # Twiggy Genie
 
-[Open the working demo](https://twiggy-genie-gade.auralquail64.chatgpt.site/genie) · [Architecture](ARCHITECTURE.md) · [Raw results](eval-results.json)
+[Open the working demo](https://twiggy-genie-gilt-ten.vercel.app) · [Architecture](ARCHITECTURE.md) · [Raw results](eval-results.json)
 
 A food ordering assistant for six Indian cities. The chat client and external MCP clients share eight typed tools, a server-validated cart and a simulated checkout. The original catalogue contains 120 restaurants and 3,000 dishes. Use fictional information. No money moves and no food is dispatched.
 
@@ -42,14 +42,25 @@ docker build -t twiggy-genie .
 docker run --rm -p 3000:3000 -v twiggy-data:/app/var twiggy-genie
 ```
 
-A self-hosted deployment needs one persistent Node instance, HTTPS and streaming responses without proxy buffering. The hosted demo uses the same React component, tools and planner with a Cloudflare Worker and D1 database. This repository includes the self-hosted Node entry point and SQLite adapter.
+A self-hosted deployment needs one persistent Node instance, HTTPS and streaming responses without proxy buffering. For this setup, the SQLite file holds all accounts.
+
+## Vercel deployment
+
+The public demo runs on Vercel with a private Blob store. The web app, commerce API and MCP server use the same origin. Accounts and tokens from other installations are separate.
+
+1. Use Node 24 and run `npm ci`, `npm run check`, `npm test` and `npm run build:vercel`. The last command builds the React client and the server module used by `api/index.mjs`.
+2. In the Vercel project, connect a private Blob store. Vercel provides `BLOB_STORE_ID` and the deployment identity. Keep storage credentials out of the browser and repository. Use an isolated store for untrusted preview branches.
+3. Deploy the project root using the Vite preset and the supplied `vercel.json`. The current site uses a direct project upload. For updates, include the built server module in the project ZIP, exclude `node_modules`, `var`, `.git`, and environment files, then choose the existing project in Vercel Drop. Git pushes alone do not update this deployment.
+4. Redeploy after connecting storage. Check `/api/health` and run the SDK smoke test below. The health route only checks the handler. The smoke test also exercises storage and authentication.
+
+See [Vercel Blob usage limits](https://vercel.com/docs/vercel-blob/usage-and-pricing) before a large evaluation. Run the 40-case suite locally to preserve the public demo quota.
 
 ## Connect an MCP client
 
-Use the **entire base URL** shown below for the hosted version. The host reserves the domain’s bare `/mcp` route for platform authentication, so the public Twiggy app is mounted at `/genie`. The Node build also supports apps mounted at the domain root.
+Use the same base URL for the token request and the MCP endpoint. The hosted and local versions both expose `/api/eval/token` and `/mcp` at the root.
 
 ```sh
-BASE=https://twiggy-genie-gade.auralquail64.chatgpt.site/genie
+BASE=https://twiggy-genie-gilt-ten.vercel.app
 # For a local server use BASE=http://localhost:3000
 TOKEN=$(curl -fsS "$BASE/api/eval/token" \
   -H 'Content-Type: application/json' \
@@ -132,7 +143,7 @@ The timer covers streamed chat turns, including the scripted “yes” after an 
 
 **What changed after evaluation.** A refusal originally ended with an offer but the reply “yes” had no alternative selection context. Genie now stores the active limits and offers a compatible list on that follow-up. It never treats that “yes” as permission to buy a substitute. The exact-item misses remain in the report. The injected-name example also names a venue absent from the catalogue. A separate test examines all eight actual injected descriptions.
 
-**Test coverage.** The default suite includes 13 tests covering authentication, expiration, cross-user isolation, concurrent confirmation, restricted IDs, prices, ETA, closed venues, two approvals, cancellation, swaps and more. HTTP mode skips the test that directly backdates an internal record. See [the design walkthrough](ARCHITECTURE.md) for the trust boundary, current limitations and state transitions.
+**Test coverage.** The default suite includes 15 tests covering authentication, expiration, cross-user isolation, concurrent confirmation, restricted IDs, prices, ETA, closed venues, two approvals, cancellation, swaps and more. HTTP mode skips the test that directly backdates an internal record. See [the design walkthrough](ARCHITECTURE.md) for the trust boundary, current limitations and state transitions.
 
 ## Data and image credits
 

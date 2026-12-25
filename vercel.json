@@ -1,16 +1,17 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "framework": "vite",
-  "buildCommand": "npm run build",
+  "buildCommand": "npm run build:vercel",
   "outputDirectory": "dist",
-  "rewrites": [
-    {
-      "source": "/api/:path*",
-      "destination": "https://twiggy-genie-gade.auralquail64.chatgpt.site/genie/api/:path*"
-    },
-    {
-      "source": "/mcp",
-      "destination": "https://twiggy-genie-gade.auralquail64.chatgpt.site/genie/mcp"
+  "regions": ["bom1"],
+  "functions": {
+    "api/index.mjs": {
+      "includeFiles": "drizzle/*.sql",
+      "maxDuration": 90
     }
+  },
+  "rewrites": [
+    { "source": "/api/:path*", "destination": "/api" },
+    { "source": "/mcp", "destination": "/api" }
   ]
 }

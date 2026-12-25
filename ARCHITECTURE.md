@@ -29,11 +29,21 @@ flowchart TD
 | `server/agent.ts` | Intent extraction, dialogue state, search, ranking and explicit consent |
 | `app/page.tsx` | Guest and account flows, speech, live quantities, chat and tracking |
 
-The hosted deployment runs the same commerce, planner and React code through a Worker with D1. This distribution uses a Node adapter for the same Fetch API and a small SQLite interface. The web build contains no restaurant JSON, database credentials or test token. Dishes and restaurants retain the supplied IDs. The planner never reads the expected eval answers.
+## How Vercel stores account data
+
+Vercel serves the Vite output. Both `/mcp` and `/api/*` route to `api/index.mjs`, which loads the bundle built from `vercel-entry.ts`. The function executes the same Fetch API, planner, tools and SQLite migrations used locally.
+
+Each account has one private Blob object. Guest IDs are random. A registered account uses a digest of its normalized email for lookup. A prefix on the bearer selects the object. It grants no authority by itself. The rest of the bearer is a random session secret validated by the usual digest and expiry check. The store uses the deployment identity. Guest objects expire one day after their last write. Guest sessions still expire 24 hours after issuance.
+
+For each request the function loads the latest uncompressed snapshot into an isolated in-memory SQLite database. Before acknowledging a write it saves the resulting rows with a conditional Blob write against the version read at the start of the operation. A new object must not overwrite an existing one. A stale writer gets a conflict and must refresh. The order row and consumed confirmation are part of the same snapshot. Different accounts never compete for one shared object. The order stream periodically rechecks storage for cancellations.
+
+This strategy suits a small demonstration. Its cost grows with order history, because each update rewrites one account. For larger workloads, use a transactional managed SQL database and retain the revision checks. Local deployments use one persistent SQLite file.
+
+The web build contains no restaurant JSON, database credentials or test token. Dishes and restaurants retain the supplied IDs. The planner never reads the expected eval answers.
 
 ## The trust boundary
 
-A fresh test identity has no email and a 24-hour session. Registered accounts use per-password random salts and PBKDF2-SHA256 with 100,000 iterations. A random opaque bearer is issued at sign-in for seven days. Only its SHA-256 digest is stored. The browser keeps the bearer in local storage. Logout deletes the session record. Treat stored browser tokens as sensitive and use fictional contact and delivery details for this demo.
+A fresh test identity has no email and a 24-hour session. Registered accounts use per-password random salts and PBKDF2-SHA256 with 100,000 iterations. A random session secret is issued at sign-in for seven days. Only its SHA-256 digest is stored. The browser keeps the bearer in local storage. Logout deletes the session record. Treat stored browser tokens as sensitive and use fictional contact and delivery details for this demo.
 
 Every authenticated query starts with the session’s user ID. No cart tool accepts another user's ID. Order history, tracking and cancellation include the account in the SQL predicate. Validation runs server-side on every mutation, including tool calls made without the chat UI. Structured schemas reject unexpected fields such as a client-supplied price. Restaurant descriptions are removed by field projection before menu search or tool serialization. Text in those fields never enters a system prompt, command or confirmation.
 
@@ -78,4 +88,4 @@ The conditional order insert selects the user at the expected revision. A condit
 
 Elapsed server time yields PLACED, ACCEPTED, PREPARING, OUT_FOR_DELIVERY and DELIVERED at 0, 15, 30, 45 and 60 seconds. Only the first two states allow cancellation. The cancellation timestamp overrides the clock. Chat streams tool events and reply fragments. A separate authenticated event stream samples one order every two seconds and emits changed states. Reloading restores the cart and order history. The chat transcript is held in the current tab.
 
-For production traffic, add abuse protection to public token issuance, stronger account recovery and browser session handling, retention limits for guest accounts and a real routing service. The single-process SQLite version needs persistent disk. Worker D1 handles the public demo. This is a simulated ordering system with no payment or restaurant integration.
+For production traffic, add abuse protection to public token issuance, stronger account recovery and browser session handling, retention limits for guest accounts and a real routing service. The single-process SQLite version needs persistent disk. This is a simulated ordering system with no payment or restaurant integration.
