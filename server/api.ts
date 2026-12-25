@@ -180,7 +180,10 @@ export async function api(req: Request, db: Database) {
       "POST orders": "place_order",
     };
     const menu = route.match(/^restaurants\/(R\d{3})\/menu$/);
-    const tracking = route.match(/^orders\/([^/]+)(\/cancel)?$/);
+    const tracking =
+      route === "orders/preview"
+        ? null
+        : route.match(/^orders\/([^/]+)(\/cancel)?$/);
     const name =
       menu && !post
         ? "get_menu"
