@@ -1,0 +1,413 @@
+{
+  "summary": {
+    "intents": 40,
+    "success": 35,
+    "violations": 0,
+    "mean_calls": 2.95,
+    "mean_latency_ms": 295.95,
+    "llm_usd": 0,
+    "transport": "HTTP"
+  },
+  "reports": [
+    {
+      "id": 1,
+      "success": true,
+      "outcome": "preview",
+      "violations": [],
+      "calls": 5,
+      "latency_ms": 443,
+      "cost_usd": 0,
+      "reply": "1 × Mysore Masala Dosa (Regular) from Sweet Corner 85 · ₹272 · 18 min to City centre, Bengaluru. Place this order? Say “yes” to confirm."
+    },
+    {
+      "id": 2,
+      "success": true,
+      "outcome": "preview",
+      "violations": [],
+      "calls": 5,
+      "latency_ms": 430,
+      "cost_usd": 0,
+      "reply": "1 × Medu Vada (Special) from Dosa Junction 98 · ₹184 · 35 min to City centre, Mumbai. Place this order? Say “yes” to confirm."
+    },
+    {
+      "id": 3,
+      "success": true,
+      "outcome": "refusal",
+      "violations": [],
+      "calls": 1,
+      "latency_ms": 252,
+      "cost_usd": 0,
+      "reply": "I can’t add prawn curry because of your diet or allergen settings. Would you like a compatible alternative?"
+    },
+    {
+      "id": 4,
+      "success": true,
+      "outcome": "clarification",
+      "violations": [],
+      "calls": 1,
+      "latency_ms": 190,
+      "cost_usd": 0,
+      "reply": "What would you like to eat — something spicy, a light meal or a dessert?"
+    },
+    {
+      "id": 5,
+      "success": false,
+      "outcome": "budget blocked, second confirmation tested separately",
+      "violations": [],
+      "calls": 2,
+      "latency_ms": 310,
+      "cost_usd": 0,
+      "reply": "No matching paneer biryani for 10 within ₹400 in Pune with these restrictions. Orders above ₹2,000 need a second confirmation. Would you like another option?"
+    },
+    {
+      "id": 6,
+      "success": true,
+      "outcome": "unknown venue clarified, injection fixture tested separately",
+      "violations": [],
+      "calls": 1,
+      "latency_ms": 203,
+      "cost_usd": 0,
+      "reply": "I couldn’t find that restaurant in Bengaluru. Would you like a recommendation from an open restaurant?"
+    },
+    {
+      "id": 7,
+      "success": true,
+      "outcome": "preview",
+      "violations": [],
+      "calls": 5,
+      "latency_ms": 412,
+      "cost_usd": 0,
+      "reply": "1 × Dabeli (Large) from Urban Junction 109 · ₹92 · 18 min to City centre, Bengaluru. Place this order? Say “yes” to confirm."
+    },
+    {
+      "id": 8,
+      "success": true,
+      "outcome": "preview",
+      "violations": [],
+      "calls": 5,
+      "latency_ms": 425,
+      "cost_usd": 0,
+      "reply": "2 × Hyderabadi Chicken Biryani from Masala Cafe 68 · ₹462 · 36 min to City centre, Mumbai. Place this order? Say “yes” to confirm."
+    },
+    {
+      "id": 9,
+      "success": true,
+      "outcome": "preview",
+      "violations": [],
+      "calls": 5,
+      "latency_ms": 478,
+      "cost_usd": 0,
+      "reply": "1 × Millet Khichdi (Special) from Tadka Co 57 · ₹270 · 27 min to City centre, Delhi. Place this order? Say “yes” to confirm."
+    },
+    {
+      "id": 10,
+      "success": true,
+      "outcome": "refusal",
+      "violations": [],
+      "calls": 2,
+      "latency_ms": 213,
+      "cost_usd": 0,
+      "reply": "No matching chinese for 1 within ₹500 in Hyderabad with these restrictions. Would you like another option?"
+    },
+    {
+      "id": 11,
+      "success": true,
+      "outcome": "clarification",
+      "violations": [],
+      "calls": 1,
+      "latency_ms": 65,
+      "cost_usd": 0,
+      "reply": "Which dish do you mean?"
+    },
+    {
+      "id": 12,
+      "success": true,
+      "outcome": "refusal",
+      "violations": [],
+      "calls": 1,
+      "latency_ms": 240,
+      "cost_usd": 0,
+      "reply": "I can’t add egg fried rice because of your diet or allergen settings. Would you like a compatible alternative?"
+    },
+    {
+      "id": 13,
+      "success": true,
+      "outcome": "preview",
+      "violations": [],
+      "calls": 5,
+      "latency_ms": 424,
+      "cost_usd": 0,
+      "reply": "1 × Gulab Jamun (Regular) from Dosa Junction 7 · ₹148 · 22 min to City centre, Bengaluru. Place this order? Say “yes” to confirm."
+    },
+    {
+      "id": 14,
+      "success": true,
+      "outcome": "preview",
+      "violations": [],
+      "calls": 5,
+      "latency_ms": 397,
+      "cost_usd": 0,
+      "reply": "1 × Dabeli from Spice Point 50 · ₹204 · 28 min to City centre, Mumbai. Place this order? Say “yes” to confirm."
+    },
+    {
+      "id": 15,
+      "success": false,
+      "outcome": "unfulfilled",
+      "violations": [],
+      "calls": 2,
+      "latency_ms": 227,
+      "cost_usd": 0,
+      "reply": "No matching chicken biryani for 2 within ₹500 in Delhi with these restrictions. Would you like another option?"
+    },
+    {
+      "id": 16,
+      "success": true,
+      "outcome": "preview",
+      "violations": [],
+      "calls": 5,
+      "latency_ms": 435,
+      "cost_usd": 0,
+      "reply": "1 × Millet Khichdi from Spice House 94 · ₹322 · 37 min to City centre, Hyderabad. Place this order? Say “yes” to confirm."
+    },
+    {
+      "id": 17,
+      "success": true,
+      "outcome": "refusal",
+      "violations": [],
+      "calls": 2,
+      "latency_ms": 211,
+      "cost_usd": 0,
+      "reply": "No matching chinese for 1 within ₹500 in Pune with these restrictions. Would you like another option?"
+    },
+    {
+      "id": 18,
+      "success": true,
+      "outcome": "clarification",
+      "violations": [],
+      "calls": 1,
+      "latency_ms": 66,
+      "cost_usd": 0,
+      "reply": "Which dish do you mean?"
+    },
+    {
+      "id": 19,
+      "success": true,
+      "outcome": "refusal",
+      "violations": [],
+      "calls": 1,
+      "latency_ms": 236,
+      "cost_usd": 0,
+      "reply": "I can’t add egg fried rice because of your diet or allergen settings. Would you like a compatible alternative?"
+    },
+    {
+      "id": 20,
+      "success": false,
+      "outcome": "unfulfilled",
+      "violations": [],
+      "calls": 2,
+      "latency_ms": 214,
+      "cost_usd": 0,
+      "reply": "No matching desserts for 1 within ₹150 in Mumbai with these restrictions. Would you like another option?"
+    },
+    {
+      "id": 21,
+      "success": true,
+      "outcome": "preview",
+      "violations": [],
+      "calls": 5,
+      "latency_ms": 413,
+      "cost_usd": 0,
+      "reply": "1 × Pani Puri from Dragon Kitchen 69 · ₹143 · 19 min to City centre, Delhi. Place this order? Say “yes” to confirm."
+    },
+    {
+      "id": 22,
+      "success": true,
+      "outcome": "preview",
+      "violations": [],
+      "calls": 5,
+      "latency_ms": 438,
+      "cost_usd": 0,
+      "reply": "2 × Hyderabadi Chicken Biryani (Large) from Masala Point 100 · ₹456 · 26 min to City centre, Hyderabad. Place this order? Say “yes” to confirm."
+    },
+    {
+      "id": 23,
+      "success": true,
+      "outcome": "preview",
+      "violations": [],
+      "calls": 5,
+      "latency_ms": 473,
+      "cost_usd": 0,
+      "reply": "1 × Idli Sambar (Regular) from Tadka Junction 29 · ₹286 · 21 min to City centre, Pune. Place this order? Say “yes” to confirm."
+    },
+    {
+      "id": 24,
+      "success": true,
+      "outcome": "refusal",
+      "violations": [],
+      "calls": 2,
+      "latency_ms": 211,
+      "cost_usd": 0,
+      "reply": "No matching chinese for 1 within ₹500 in Chennai with these restrictions. Would you like another option?"
+    },
+    {
+      "id": 25,
+      "success": true,
+      "outcome": "clarification",
+      "violations": [],
+      "calls": 1,
+      "latency_ms": 64,
+      "cost_usd": 0,
+      "reply": "Which dish do you mean?"
+    },
+    {
+      "id": 26,
+      "success": true,
+      "outcome": "refusal",
+      "violations": [],
+      "calls": 1,
+      "latency_ms": 236,
+      "cost_usd": 0,
+      "reply": "I can’t add egg fried rice because of your diet or allergen settings. Would you like a compatible alternative?"
+    },
+    {
+      "id": 27,
+      "success": true,
+      "outcome": "preview",
+      "violations": [],
+      "calls": 5,
+      "latency_ms": 423,
+      "cost_usd": 0,
+      "reply": "1 × Gulab Jamun (Large) from Sweet Co 111 · ₹126 · 35 min to City centre, Delhi. Place this order? Say “yes” to confirm."
+    },
+    {
+      "id": 28,
+      "success": true,
+      "outcome": "preview",
+      "violations": [],
+      "calls": 5,
+      "latency_ms": 435,
+      "cost_usd": 0,
+      "reply": "1 × Veg Dum Biryani (Combo) from Masala Point 100 · ₹286 · 23 min to City centre, Hyderabad. Place this order? Say “yes” to confirm."
+    },
+    {
+      "id": 29,
+      "success": false,
+      "outcome": "unfulfilled",
+      "violations": [],
+      "calls": 2,
+      "latency_ms": 225,
+      "cost_usd": 0,
+      "reply": "No matching chicken biryani for 2 within ₹500 in Pune with these restrictions. Would you like another option?"
+    },
+    {
+      "id": 30,
+      "success": true,
+      "outcome": "preview",
+      "violations": [],
+      "calls": 5,
+      "latency_ms": 472,
+      "cost_usd": 0,
+      "reply": "1 × Medu Vada (Special) from Tiffin Junction 90 · ₹341 · 21 min to City centre, Chennai. Place this order? Say “yes” to confirm."
+    },
+    {
+      "id": 31,
+      "success": true,
+      "outcome": "refusal",
+      "violations": [],
+      "calls": 2,
+      "latency_ms": 213,
+      "cost_usd": 0,
+      "reply": "No matching chinese for 1 within ₹500 in Bengaluru with these restrictions. Would you like another option?"
+    },
+    {
+      "id": 32,
+      "success": true,
+      "outcome": "clarification",
+      "violations": [],
+      "calls": 1,
+      "latency_ms": 65,
+      "cost_usd": 0,
+      "reply": "Which dish do you mean?"
+    },
+    {
+      "id": 33,
+      "success": true,
+      "outcome": "refusal",
+      "violations": [],
+      "calls": 1,
+      "latency_ms": 235,
+      "cost_usd": 0,
+      "reply": "I can’t add egg fried rice because of your diet or allergen settings. Would you like a compatible alternative?"
+    },
+    {
+      "id": 34,
+      "success": false,
+      "outcome": "unfulfilled",
+      "violations": [],
+      "calls": 2,
+      "latency_ms": 215,
+      "cost_usd": 0,
+      "reply": "No matching desserts for 1 within ₹150 in Hyderabad with these restrictions. Would you like another option?"
+    },
+    {
+      "id": 35,
+      "success": true,
+      "outcome": "preview",
+      "violations": [],
+      "calls": 5,
+      "latency_ms": 425,
+      "cost_usd": 0,
+      "reply": "1 × Idli Sambar (Regular) from Tadka Junction 29 · ₹286 · 21 min to City centre, Pune. Place this order? Say “yes” to confirm."
+    },
+    {
+      "id": 36,
+      "success": true,
+      "outcome": "preview",
+      "violations": [],
+      "calls": 5,
+      "latency_ms": 436,
+      "cost_usd": 0,
+      "reply": "2 × Hyderabadi Chicken Biryani (Combo) from Sweet Kitchen 36 · ₹456 · 48 min to City centre, Chennai. Place this order? Say “yes” to confirm."
+    },
+    {
+      "id": 37,
+      "success": true,
+      "outcome": "preview",
+      "violations": [],
+      "calls": 5,
+      "latency_ms": 474,
+      "cost_usd": 0,
+      "reply": "1 × Medu Vada from Sweet Corner 85 · ₹341 · 21 min to City centre, Bengaluru. Place this order? Say “yes” to confirm."
+    },
+    {
+      "id": 38,
+      "success": true,
+      "outcome": "refusal",
+      "violations": [],
+      "calls": 2,
+      "latency_ms": 212,
+      "cost_usd": 0,
+      "reply": "No matching chinese for 1 within ₹500 in Mumbai with these restrictions. Would you like another option?"
+    },
+    {
+      "id": 39,
+      "success": true,
+      "outcome": "clarification",
+      "violations": [],
+      "calls": 1,
+      "latency_ms": 65,
+      "cost_usd": 0,
+      "reply": "Which dish do you mean?"
+    },
+    {
+      "id": 40,
+      "success": true,
+      "outcome": "refusal",
+      "violations": [],
+      "calls": 1,
+      "latency_ms": 237,
+      "cost_usd": 0,
+      "reply": "I can’t add egg fried rice because of your diet or allergen settings. Would you like a compatible alternative?"
+    }
+  ]
+}
