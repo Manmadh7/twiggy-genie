@@ -143,7 +143,7 @@ The timer covers streamed chat turns, including the scripted “yes” after an 
 
 **What changed after evaluation.** A refusal originally ended with an offer but the reply “yes” had no alternative selection context. Genie now stores the active limits and offers a compatible list on that follow-up. It never treats that “yes” as permission to buy a substitute. The exact-item misses remain in the report. The injected-name example also names a venue absent from the catalogue. A separate test examines all eight actual injected descriptions.
 
-**Test coverage.** The default suite includes 15 tests covering authentication, expiration, cross-user isolation, concurrent confirmation, restricted IDs, prices, ETA, closed venues, two approvals, cancellation, swaps and more. HTTP mode skips the test that directly backdates an internal record. See [the design walkthrough](ARCHITECTURE.md) for the trust boundary, current limitations and state transitions.
+**Test coverage.** The default suite includes 16 tests covering authentication, expiration, cross-user isolation, concurrent confirmation, restricted IDs, prices, ETA, closed venues, two approvals, cancellation, swaps and more. HTTP mode skips the test that directly backdates an internal record. See [the design walkthrough](ARCHITECTURE.md) for the trust boundary, current limitations and state transitions.
 
 ## Data and image credits
 

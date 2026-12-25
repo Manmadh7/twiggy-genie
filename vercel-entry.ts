@@ -151,7 +151,18 @@ const reply = (data: unknown, status = 200) =>
   });
 
 export async function handle(req: Request, store: Storage = storage) {
-  const path = new URL(req.url).pathname.replace(/\/$/, "");
+  const url = new URL(req.url);
+  // Vercel also passes the /api/:path* rewrite capture as a query argument.
+  // It is routing metadata. Only actual filters should reach the strict schemas.
+  if (
+    req.method === "GET" &&
+    url.pathname.startsWith("/api/") &&
+    url.searchParams.has("path")
+  ) {
+    url.searchParams.delete("path");
+    req = new Request(url, { headers: req.headers, signal: req.signal });
+  }
+  const path = url.pathname.replace(/\/$/, "");
   if (path === "/api/health") return reply({ ok: true, backend: "vercel" });
   const guest = path === "/api/eval/token";
   const issuing =

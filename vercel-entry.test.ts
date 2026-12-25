@@ -93,3 +93,17 @@ test("serverless login, logout, chat and account state survive fresh instances",
     total,
   );
 });
+
+test("Vercel route metadata is removed without dropping legitimate GET filters", async () => {
+  const request = setup();
+  const { token } = await (
+    await request("eval/token", undefined, profile)
+  ).json();
+  assert.equal((await request("cart?path=cart", token)).status, 200);
+  const results = await request(
+    "restaurants?path=restaurants&max_price=10",
+    token,
+  );
+  assert.equal(results.status, 200);
+  assert.equal((await request("cart?path=cart&bogus=1", token)).status, 400);
+});
